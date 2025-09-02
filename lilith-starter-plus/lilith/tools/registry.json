@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "name": "fs.write_file",
+      "desc": "Write under sandbox/",
+      "requires_user_ok": true,
+      "dry_run_supported": true,
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "path",
+          "content"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^sandbox/.+"
+          },
+          "content": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "template.render",
+      "desc": "Render template with vars",
+      "requires_user_ok": false,
+      "dry_run_supported": true,
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "template",
+          "vars"
+        ],
+        "properties": {
+          "template": {
+            "type": "string"
+          },
+          "vars": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "name": "diff.preview",
+      "desc": "Compare two dirs",
+      "requires_user_ok": false,
+      "dry_run_supported": true,
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "before",
+          "after"
+        ],
+        "properties": {
+          "before": {
+            "type": "string"
+          },
+          "after": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

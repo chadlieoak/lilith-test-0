@@ -1,0 +1,9 @@
+{
+  "pack": "skillpack:coq_basics@0.1.0",
+  "skills": [
+    "skill:coq.file.new@1"
+  ],
+  "templates": [
+    "tmpl:CoqModule@1"
+  ]
+}
